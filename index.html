@@ -104,6 +104,7 @@
       }
 
       :root {
+        --font-scale: 1;
         --primary: #4f46e5;
         --primary-dark: #4338ca;
         --secondary: #7c3aed;
@@ -119,9 +120,11 @@
         --text-tertiary: #94a3b8;
         --card-bg: #ffffff;
         --border-color: #e2e8f0;
-        --nav-bg: rgba(255, 255, 255, 0.92);
+        --glass-bg: rgba(255, 255, 255, 0.72);
+        --glass-border: rgba(15, 23, 42, 0.08);
         --shadow: rgba(15, 23, 42, 0.06);
         --shadow-hover: rgba(15, 23, 42, 0.14);
+        --focus-ring: #4f46e5;
       }
 
       [data-theme="dark"] {
@@ -137,12 +140,54 @@
         --text-tertiary: #64748b;
         --card-bg: #162036;
         --border-color: #26334d;
-        --nav-bg: rgba(11, 17, 32, 0.92);
+        --glass-bg: rgba(15, 23, 42, 0.68);
+        --glass-border: rgba(255, 255, 255, 0.12);
         --shadow: rgba(0, 0, 0, 0.35);
         --shadow-hover: rgba(0, 0, 0, 0.55);
+        --focus-ring: #818cf8;
+      }
+
+      [data-contrast="high"] {
+        --primary: #3730a3;
+        --secondary: #5b21b6;
+        --bg-primary: #ffffff;
+        --bg-secondary: #f1f5f9;
+        --text-primary: #000000;
+        --text-secondary: #1e293b;
+        --card-bg: #ffffff;
+        --border-color: #0f172a;
+        --glass-bg: rgba(255, 255, 255, 0.96);
+        --glass-border: rgba(0, 0, 0, 0.25);
+        --focus-ring: #000000;
+      }
+
+      [data-theme="dark"][data-contrast="high"] {
+        --primary: #a5b4fc;
+        --secondary: #c4b5fd;
+        --bg-primary: #000000;
+        --bg-secondary: #090d16;
+        --text-primary: #ffffff;
+        --text-secondary: #f8fafc;
+        --card-bg: #0f172a;
+        --border-color: #ffffff;
+        --glass-bg: rgba(0, 0, 0, 0.94);
+        --glass-border: rgba(255, 255, 255, 0.35);
+        --focus-ring: #fde047;
+      }
+
+      [data-underline-links="true"] a {
+        text-decoration: underline !important;
+        text-underline-offset: 3px;
+      }
+
+      [data-readable-spacing="true"] body {
+        letter-spacing: 0.025em;
+        word-spacing: 0.08em;
+        line-height: 1.95;
       }
 
       html {
+        font-size: calc(16px * var(--font-scale));
         scroll-behavior: smooth;
       }
 
@@ -157,23 +202,65 @@
           color 0.3s ease;
       }
 
-      nav {
-        position: fixed;
-        top: 0;
-        width: 100%;
-        padding: 1.1rem 5%;
-        background: var(--nav-bg);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        z-index: 1000;
-        border-bottom: 1px solid transparent;
-        transition: all 0.3s ease;
+      :focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+        border-radius: 6px;
       }
 
-      nav.scrolled {
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        left: 1rem;
+        z-index: 2000;
+        background: var(--primary);
+        color: #ffffff;
+        padding: 0.75rem 1.25rem;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        transition: top 0.2s ease;
+      }
+
+      .skip-link:focus {
+        top: 1rem;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        margin-bottom: -76px;
+        transition:
+          background 0.3s ease,
+          border-color 0.3s ease,
+          box-shadow 0.3s ease,
+          backdrop-filter 0.3s ease;
+      }
+
+      .site-header.transparent {
+        background: transparent;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .site-header.glass {
+        background: var(--glass-bg);
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
+        border-bottom: 1px solid var(--glass-border);
+        box-shadow: 0 8px 30px var(--shadow);
+      }
+
+      nav {
+        padding: 1.05rem 5%;
+        transition: padding 0.3s ease;
+      }
+
+      .site-header.glass nav {
         padding: 0.8rem 5%;
-        border-bottom-color: var(--border-color);
-        box-shadow: 0 4px 20px var(--shadow);
       }
 
       nav .container {
@@ -188,57 +275,80 @@
         font-family: "Poppins", sans-serif;
         font-size: 1.45rem;
         font-weight: 800;
-        color: var(--text-primary);
+        color: #ffffff;
         letter-spacing: -0.5px;
         text-decoration: none;
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 0.4rem;
+        gap: 0.2rem;
+        transition: color 0.25s ease;
+      }
+
+      .site-header.glass .logo {
+        color: var(--text-primary);
       }
 
       .logo span {
+        color: #818cf8;
+      }
+
+      .site-header.glass .logo span {
         color: var(--primary);
       }
 
       .nav-right {
         display: flex;
         align-items: center;
-        gap: 1.75rem;
+        gap: 1.6rem;
       }
 
       nav ul {
         list-style: none;
         display: flex;
-        gap: 1.75rem;
+        gap: 1.55rem;
       }
 
-      nav a {
-        color: var(--text-secondary);
+      nav a.nav-link {
+        color: rgba(255, 255, 255, 0.84);
         text-decoration: none;
         font-weight: 500;
-        font-size: 0.95rem;
+        font-size: 0.94rem;
         position: relative;
+        padding: 0.25rem 0;
         transition: color 0.25s ease;
       }
 
-      nav a::after {
+      .site-header.glass nav a.nav-link {
+        color: var(--text-secondary);
+      }
+
+      nav a.nav-link::after {
         content: "";
         position: absolute;
-        bottom: -5px;
+        bottom: -2px;
         left: 0;
         width: 0;
         height: 2px;
-        background: var(--primary);
+        background: #818cf8;
         transition: width 0.25s ease;
       }
 
-      nav a:hover,
-      nav a.active {
+      .site-header.glass nav a.nav-link::after {
+        background: var(--primary);
+      }
+
+      nav a.nav-link:hover,
+      nav a.nav-link.active {
+        color: #ffffff;
+      }
+
+      .site-header.glass nav a.nav-link:hover,
+      .site-header.glass nav a.nav-link.active {
         color: var(--primary);
       }
 
-      nav a:hover::after,
-      nav a.active::after {
+      nav a.nav-link:hover::after,
+      nav a.nav-link.active::after {
         width: 100%;
       }
 
@@ -246,33 +356,177 @@
         display: flex;
         align-items: center;
         gap: 0.75rem;
+        position: relative;
+      }
+      .site-header.transparent {
+        background: transparent;
+        border-bottom: 1px solid transparent;
       }
 
-      .theme-toggle,
-      .menu-toggle {
-        background: var(--card-bg);
-        border: 1px solid var(--border-color);
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
-        display: flex;
+      .icon-btn {
+        background: transparent;
+        border: none;
+        padding: 0.35rem;
+        min-width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        transition: all 0.25s ease;
-        color: var(--text-primary);
-        font-size: 1.15rem;
+        transition:
+          color 0.2s ease,
+          opacity 0.2s ease,
+          transform 0.2s ease;
+        color: rgba(255, 255, 255, 0.88);
+        position: relative;
       }
 
-      .theme-toggle:hover,
-      .menu-toggle:hover {
-        border-color: var(--primary);
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px var(--shadow);
+      .icon-btn svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.85;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .site-header.glass .icon-btn {
+        color: var(--text-secondary);
+      }
+
+      .icon-btn:hover,
+      .icon-btn[aria-expanded="true"] {
+        color: #ffffff;
+        transform: translateY(-1px);
+      }
+
+      .site-header.glass .icon-btn:hover,
+      .site-header.glass .icon-btn[aria-expanded="true"] {
+        color: var(--primary);
+      }
+
+      .lang-code-tag {
+        font-size: 0.72rem;
+        font-weight: 700;
+        margin-left: 0.2rem;
+        letter-spacing: 0.4px;
+      }
+
+      .lang-btn {
+        width: auto;
+        padding: 0.35rem 0.4rem;
+        gap: 0.15rem;
       }
 
       .menu-toggle {
         display: none;
+      }
+
+      .popover-panel {
+        position: absolute;
+        top: calc(100% + 12px);
+        right: 0;
+        width: 270px;
+        background: var(--card-bg);
+        color: var(--text-primary);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 1rem;
+        box-shadow: 0 18px 40px var(--shadow-hover);
+        z-index: 1200;
+        display: none;
+        text-align: left;
+      }
+
+      .popover-panel.open {
+        display: block;
+      }
+
+      .popover-title {
+        font-family: "Poppins", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--text-secondary);
+        margin-bottom: 0.75rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .a11y-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.65rem;
+      }
+
+      .a11y-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .a11y-label {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      .a11y-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .a11y-chip {
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .a11y-chip:hover,
+      .a11y-chip[aria-pressed="true"] {
+        background: var(--primary);
+        color: #ffffff;
+        border-color: var(--primary);
+      }
+
+      .lang-option {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.55rem 0.75rem;
+        margin-bottom: 0.35rem;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+        font-family: "Inter", sans-serif;
+        font-size: 0.88rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .lang-option:last-child {
+        margin-bottom: 0;
+      }
+
+      .lang-option:hover,
+      .lang-option[aria-checked="true"] {
+        background: var(--primary);
+        color: #ffffff;
+        border-color: var(--primary);
       }
 
       .hero {
@@ -288,7 +542,7 @@
         );
         position: relative;
         overflow: hidden;
-        padding: 6rem 2rem 3rem;
+        padding: 7.5rem 2rem 3.5rem;
       }
 
       .hero::before {
@@ -483,9 +737,10 @@
         font-weight: 500;
       }
 
-      section {
+      section[id] {
         padding: 5.5rem 5%;
         position: relative;
+        scroll-margin-top: 76px;
       }
 
       .container {
@@ -884,7 +1139,6 @@
         border-radius: 16px;
         padding: 1.75rem;
         transition: all 0.3s ease;
-        cursor: pointer;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -916,6 +1170,16 @@
         color: var(--text-primary);
         font-weight: 600;
         word-break: break-word;
+      }
+
+      .repo-link {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .repo-link:hover {
+        color: var(--primary);
+        text-decoration: underline;
       }
 
       .repo-card p {
@@ -1234,6 +1498,16 @@
         font-size: 0.92rem;
       }
 
+      @media (max-width: 1050px) {
+        nav ul {
+          gap: 1rem;
+        }
+
+        nav a.nav-link {
+          font-size: 0.88rem;
+        }
+      }
+
       @media (max-width: 968px) {
         .about-content {
           grid-template-columns: 1fr;
@@ -1266,29 +1540,41 @@
 
       @media (max-width: 768px) {
         .menu-toggle {
-          display: flex;
+          display: inline-flex;
         }
 
         nav ul {
           position: absolute;
-          top: 100%;
-          left: 0;
-          width: 100%;
-          background: var(--nav-bg);
-          backdrop-filter: blur(12px);
+          top: calc(100% + 8px);
+          left: 5%;
+          width: 90%;
+          background: var(--glass-bg);
+          backdrop-filter: blur(18px) saturate(160%);
+          -webkit-backdrop-filter: blur(18px) saturate(160%);
           flex-direction: column;
-          padding: 1.5rem 5%;
-          gap: 1.1rem;
-          border-bottom: 1px solid var(--border-color);
-          box-shadow: 0 10px 25px var(--shadow);
+          padding: 1.35rem 1.5rem;
+          gap: 1rem;
+          border: 1px solid var(--glass-border);
+          border-radius: 16px;
+          box-shadow: 0 12px 28px var(--shadow);
           display: none;
+        }
+
+        .site-header.transparent nav ul {
+          background: rgba(15, 23, 42, 0.92);
+          border-color: rgba(255, 255, 255, 0.14);
         }
 
         nav ul.open {
           display: flex;
         }
 
-        section {
+        .popover-panel {
+          right: 0;
+          width: 260px;
+        }
+
+        section[id] {
           padding: 4rem 5%;
         }
 
@@ -1322,87 +1608,378 @@
         opacity: 1;
         transform: translateY(0);
       }
+
+      .reduced-motion html {
+        scroll-behavior: auto;
+      }
+
+      .reduced-motion *,
+      .reduced-motion *::before,
+      .reduced-motion *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reduced-motion .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .hero {
+        padding-top: 11rem;
+        padding-bottom: 4rem;
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          padding-top: 9rem;
+        }
+      }
     </style>
   </head>
   <body>
-    <header>
+    <a href="#main-content" class="skip-link" data-i18n="skipLink"
+      >Skip to main content</a
+    >
+
+    <header id="site-header" class="site-header transparent">
       <nav id="navbar" aria-label="Primary Navigation">
         <div class="container">
-          <a href="#home" class="logo">Chirunga<span>.</span></a>
+          <a href="#home" class="logo" aria-label="Chirunga Chiro Home"
+            >Chirunga<span>.</span></a
+          >
           <div class="nav-right">
             <ul id="nav-menu">
-              <li><a href="#home" class="nav-link active">Home</a></li>
-              <li><a href="#about" class="nav-link">About</a></li>
-              <li><a href="#journey" class="nav-link">Journey</a></li>
-              <li><a href="#skills" class="nav-link">Skills</a></li>
-              <li><a href="#github" class="nav-link">GitHub</a></li>
-              <li><a href="#projects" class="nav-link">Projects</a></li>
-              <li><a href="#contact" class="nav-link">Contact</a></li>
+              <li>
+                <a
+                  href="#home"
+                  class="nav-link active"
+                  aria-current="page"
+                  data-i18n="navHome"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="#about" class="nav-link" data-i18n="navAbout">About</a>
+              </li>
+              <li>
+                <a href="#journey" class="nav-link" data-i18n="navJourney"
+                  >Journey</a
+                >
+              </li>
+              <li>
+                <a href="#skills" class="nav-link" data-i18n="navSkills"
+                  >Skills</a
+                >
+              </li>
+              <li>
+                <a href="#github" class="nav-link" data-i18n="navGithub"
+                  >GitHub</a
+                >
+              </li>
+              <li>
+                <a href="#projects" class="nav-link" data-i18n="navProjects"
+                  >Projects</a
+                >
+              </li>
+              <li>
+                <a href="#contact" class="nav-link" data-i18n="navContact"
+                  >Contact</a
+                >
+              </li>
             </ul>
             <div class="nav-actions">
               <button
-                class="theme-toggle"
+                type="button"
+                class="icon-btn"
+                id="a11y-toggle"
+                onclick="togglePanel('a11y')"
+                aria-label="Accessibility settings"
+                aria-expanded="false"
+                aria-controls="a11y-panel"
+                title="Accessibility"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="4.5" r="1.75" />
+                  <path d="M5 8.5h14" />
+                  <path d="M12 8.5v5.5" />
+                  <path d="M9 20.5l3-6.5 3 6.5" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="icon-btn lang-btn"
+                id="lang-toggle"
+                onclick="togglePanel('lang')"
+                aria-label="Change language"
+                aria-expanded="false"
+                aria-controls="lang-panel"
+                title="Language"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+                  <path d="M2.8 12h18.4" />
+                  <path d="M4.6 7.5h14.8" />
+                  <path d="M4.6 16.5h14.8" />
+                </svg>
+                <span id="current-lang-label" class="lang-code-tag">EN</span>
+              </button>
+
+              <button
+                type="button"
+                class="icon-btn"
                 onclick="toggleTheme()"
                 id="theme-toggle"
-                aria-label="Toggle color theme"
+                aria-label="Switch to dark theme"
+                aria-pressed="false"
+                title="Theme"
               >
-                🌙
+                <svg id="theme-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646z"
+                  />
+                </svg>
               </button>
+
               <button
-                class="menu-toggle"
+                type="button"
+                class="menu-toggle icon-btn"
                 onclick="toggleMenu()"
                 id="menu-toggle"
                 aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="nav-menu"
               >
-                ☰
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7h16" />
+                  <path d="M4 12h16" />
+                  <path d="M4 17h16" />
+                </svg>
               </button>
+
+              <div
+                id="a11y-panel"
+                class="popover-panel"
+                role="region"
+                aria-label="Accessibility Controls"
+              >
+                <div class="popover-title">
+                  <span data-i18n="a11yTitle">Accessibility</span>
+                  <button
+                    type="button"
+                    class="a11y-chip"
+                    onclick="resetAccessibility()"
+                    data-i18n="a11yReset"
+                  >
+                    Reset
+                  </button>
+                </div>
+                <div class="a11y-row">
+                  <span class="a11y-label" data-i18n="a11yFontSize"
+                    >Text Size</span
+                  >
+                  <div class="a11y-controls">
+                    <button
+                      type="button"
+                      class="a11y-chip"
+                      onclick="adjustFontScale(-0.1)"
+                      aria-label="Decrease text size"
+                    >
+                      A-
+                    </button>
+                    <span id="font-scale-readout" class="a11y-label">100%</span>
+                    <button
+                      type="button"
+                      class="a11y-chip"
+                      onclick="adjustFontScale(0.1)"
+                      aria-label="Increase text size"
+                    >
+                      A+
+                    </button>
+                  </div>
+                </div>
+                <div class="a11y-row">
+                  <span class="a11y-label" data-i18n="a11yContrast"
+                    >High Contrast</span
+                  >
+                  <button
+                    type="button"
+                    class="a11y-chip"
+                    id="contrast-toggle"
+                    onclick="toggleContrast()"
+                    aria-pressed="false"
+                    data-i18n="a11yOff"
+                  >
+                    Off
+                  </button>
+                </div>
+                <div class="a11y-row">
+                  <span class="a11y-label" data-i18n="a11yLinks"
+                    >Underline Links</span
+                  >
+                  <button
+                    type="button"
+                    class="a11y-chip"
+                    id="underline-toggle"
+                    onclick="toggleUnderlineLinks()"
+                    aria-pressed="false"
+                    data-i18n="a11yOff"
+                  >
+                    Off
+                  </button>
+                </div>
+                <div class="a11y-row">
+                  <span class="a11y-label" data-i18n="a11ySpacing"
+                    >Reading Spacing</span
+                  >
+                  <button
+                    type="button"
+                    class="a11y-chip"
+                    id="spacing-toggle"
+                    onclick="toggleReadableSpacing()"
+                    aria-pressed="false"
+                    data-i18n="a11yOff"
+                  >
+                    Off
+                  </button>
+                </div>
+                <div class="a11y-row">
+                  <span class="a11y-label" data-i18n="a11yMotion"
+                    >Reduce Motion</span
+                  >
+                  <button
+                    type="button"
+                    class="a11y-chip"
+                    id="motion-toggle"
+                    onclick="toggleReduceMotion()"
+                    aria-pressed="false"
+                    data-i18n="a11yOff"
+                  >
+                    Off
+                  </button>
+                </div>
+              </div>
+
+              <div
+                id="lang-panel"
+                class="popover-panel"
+                role="menu"
+                aria-label="Language Selector"
+              >
+                <div class="popover-title">
+                  <span data-i18n="langTitle">Select Language</span>
+                </div>
+                <button
+                  type="button"
+                  class="lang-option"
+                  role="menuitemradio"
+                  aria-checked="true"
+                  data-lang-choice="en"
+                  onclick="setLanguage('en')"
+                >
+                  <span>English</span>
+                  <span>EN</span>
+                </button>
+                <button
+                  type="button"
+                  class="lang-option"
+                  role="menuitemradio"
+                  aria-checked="false"
+                  data-lang-choice="sw"
+                  onclick="setLanguage('sw')"
+                >
+                  <span>Kiswahili</span>
+                  <span>SW</span>
+                </button>
+                <button
+                  type="button"
+                  class="lang-option"
+                  role="menuitemradio"
+                  aria-checked="false"
+                  data-lang-choice="fr"
+                  onclick="setLanguage('fr')"
+                >
+                  <span>Français</span>
+                  <span>FR</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </nav>
     </header>
 
-    <main>
-      <section id="home" class="hero">
+    <main id="main-content" tabindex="-1">
+      <section id="home" class="hero" aria-labelledby="hero-heading">
         <div class="hero-content">
-          <div class="hero-badge">
-            <span class="status-dot"></span>
-            Available for new opportunities
-          </div>
-          <h1>Hi, I'm <span class="highlight">Chirunga Chiro</span></h1>
-          <p>
-            Full-Stack Software Engineer & UI/UX Designer crafting scalable web
-            applications, intuitive interfaces, and dependable digital products.
+          <h1 id="hero-heading">
+            <span data-i18n="heroGreeting">Hi, I'm</span>
+            <span class="highlight">Chirunga Chiro</span>
+          </h1>
+          <p data-i18n="heroSubtitle">
+            Full Stack Software Engineer & UI/UX Designer crafting scalable web
+            applications, intuitive interfaces and dependable digital products.
           </p>
           <div class="hero-buttons">
-            <a href="#contact" class="cta-button">Get in Touch</a>
-            <a href="#projects" class="cta-button secondary">Explore My Work</a>
+            <a href="#contact" class="cta-button" data-i18n="ctaContact"
+              >Get in Touch</a
+            >
+            <a href="#projects" class="cta-button secondary" data-i18n="ctaWork"
+              >Explore My Work</a
+            >
           </div>
-          <div class="hero-stats">
+          <div class="hero-stats" aria-label="Career highlights">
             <div class="hero-stat">
               <span class="hero-stat-number">5+</span>
-              <span class="hero-stat-label">Years Experience</span>
+              <span class="hero-stat-label" data-i18n="statExp"
+                >Years Experience</span
+              >
             </div>
             <div class="hero-stat">
               <span class="hero-stat-number">50+</span>
-              <span class="hero-stat-label">Projects Shipped</span>
+              <span class="hero-stat-label" data-i18n="statProj"
+                >Projects Shipped</span
+              >
             </div>
             <div class="hero-stat">
               <span class="hero-stat-number">30+</span>
-              <span class="hero-stat-label">Satisfied Clients</span>
+              <span class="hero-stat-label" data-i18n="statClients"
+                >Satisfied Clients</span
+              >
             </div>
           </div>
         </div>
       </section>
 
-      <section id="about" class="about">
+      <section id="about" class="about" aria-labelledby="about-heading">
         <div class="container">
           <div class="section-header">
-            <span class="section-tag">Introduction</span>
-            <h2>About Me</h2>
-            <p class="section-subtitle">
-              Engineering clean architecture paired with thoughtful
-              human-centered design
+            <h2 id="about-heading" data-i18n="aboutTitle">About Me</h2>
+            <p class="section-subtitle" data-i18n="aboutSubtitle">
+              Engineering clean architecture paired with thoughtful human
+              centered design
             </p>
           </div>
           <div class="about-content reveal">
@@ -1412,31 +1989,33 @@
                 role="img"
                 aria-label="Chirunga Chiro monogram avatar"
               >
-                <div class="avatar-monogram">CC</div>
+                <div class="avatar-monogram" aria-hidden="true">CC</div>
                 <div class="avatar-caption">Chirunga Chiro</div>
-                <div class="avatar-subcaption">
+                <div class="avatar-subcaption" data-i18n="avatarRole">
                   Software Engineer & Designer
                 </div>
               </div>
-              <div class="about-decoration"></div>
-              <div class="about-decoration"></div>
+              <div class="about-decoration" aria-hidden="true"></div>
+              <div class="about-decoration" aria-hidden="true"></div>
             </div>
             <div class="about-text">
-              <h3>Building Digital Excellence, One Solution at a Time</h3>
-              <p class="tagline">
+              <h3 data-i18n="aboutHeading">
+                Building Digital Excellence, One Solution at a Time
+              </h3>
+              <p class="tagline" data-i18n="aboutTagline">
                 Full-Stack Developer • UI/UX Designer • Systems Thinker
               </p>
-              <p>
-                I am Chirunga Chiro, a software engineer and product-focused
+              <p data-i18n="aboutP1">
+                I am Chirunga Chiro, a software engineer and product focused
                 designer with over 5 years of experience turning complex ideas
                 into fast, reliable, and visually compelling applications.
               </p>
-              <p>
+              <p data-i18n="aboutP2">
                 My work bridges the gap between engineering rigor and clean
-                interface design—ensuring every product is not only maintainable
+                interface design ensuring every product is not only maintainable
                 under the hood, but effortless for people to use.
               </p>
-              <p>
+              <p data-i18n="aboutP3">
                 Beyond client and enterprise projects, I actively explore
                 emerging web technologies, contribute to open-source tools, and
                 refine performance best practices.
@@ -1444,20 +2023,28 @@
 
               <div class="about-highlights">
                 <div class="highlight-item">
-                  <div class="highlight-icon">🎯</div>
-                  <div class="highlight-text">Precision & Detail</div>
+                  <div class="highlight-icon" aria-hidden="true">🎯</div>
+                  <div class="highlight-text" data-i18n="hlDetail">
+                    Precision & Detail
+                  </div>
                 </div>
                 <div class="highlight-item">
-                  <div class="highlight-icon">⚡</div>
-                  <div class="highlight-text">Performance First</div>
+                  <div class="highlight-icon" aria-hidden="true">⚡</div>
+                  <div class="highlight-text" data-i18n="hlPerf">
+                    Performance First
+                  </div>
                 </div>
                 <div class="highlight-item">
-                  <div class="highlight-icon">💡</div>
-                  <div class="highlight-text">Creative Problem Solving</div>
+                  <div class="highlight-icon" aria-hidden="true">💡</div>
+                  <div class="highlight-text" data-i18n="hlCreative">
+                    Creative Problem Solving
+                  </div>
                 </div>
                 <div class="highlight-item">
-                  <div class="highlight-icon">🤝</div>
-                  <div class="highlight-text">Collaborative Delivery</div>
+                  <div class="highlight-icon" aria-hidden="true">🤝</div>
+                  <div class="highlight-text" data-i18n="hlCollab">
+                    Collaborative Delivery
+                  </div>
                 </div>
               </div>
             </div>
@@ -1465,18 +2052,19 @@
         </div>
       </section>
 
-      <section id="journey" class="journey">
+      <section id="journey" class="journey" aria-labelledby="journey-heading">
         <div class="container">
           <div class="section-header">
-            <span class="section-tag">Experience</span>
-            <h2>Professional Journey</h2>
-            <p class="section-subtitle">
+            <h2 id="journey-heading" data-i18n="journeyTitle">
+              Professional Journey
+            </h2>
+            <p class="section-subtitle" data-i18n="journeySubtitle">
               Key milestones across software engineering and product design
             </p>
           </div>
           <div class="timeline">
             <article class="timeline-item reveal">
-              <div class="timeline-dot"></div>
+              <div class="timeline-dot" aria-hidden="true"></div>
               <div class="timeline-content">
                 <span class="timeline-date">2023 – Present</span>
                 <h3>Senior Full-Stack Developer</h3>
@@ -1489,7 +2077,7 @@
               </div>
             </article>
             <article class="timeline-item reveal">
-              <div class="timeline-dot"></div>
+              <div class="timeline-dot" aria-hidden="true"></div>
               <div class="timeline-content">
                 <span class="timeline-date">2021 – 2023</span>
                 <h3>Full-Stack Developer</h3>
@@ -1502,7 +2090,7 @@
               </div>
             </article>
             <article class="timeline-item reveal">
-              <div class="timeline-dot"></div>
+              <div class="timeline-dot" aria-hidden="true"></div>
               <div class="timeline-content">
                 <span class="timeline-date">2019 – 2021</span>
                 <h3>Frontend Developer & UI Designer</h3>
@@ -1515,7 +2103,7 @@
               </div>
             </article>
             <article class="timeline-item reveal">
-              <div class="timeline-dot"></div>
+              <div class="timeline-dot" aria-hidden="true"></div>
               <div class="timeline-content">
                 <span class="timeline-date">2018 – 2019</span>
                 <h3>Junior Web Developer</h3>
@@ -1530,18 +2118,19 @@
         </div>
       </section>
 
-      <section id="skills" class="skills">
+      <section id="skills" class="skills" aria-labelledby="skills-heading">
         <div class="container">
           <div class="section-header">
-            <span class="section-tag">Capabilities</span>
-            <h2>Core Skills & Expertise</h2>
-            <p class="section-subtitle">
+            <h2 id="skills-heading" data-i18n="skillsTitle">
+              Core Skills & Expertise
+            </h2>
+            <p class="section-subtitle" data-i18n="skillsSubtitle">
               Technologies, frameworks, and methodologies I work with daily
             </p>
           </div>
           <div class="skills-grid">
             <article class="skill-card reveal">
-              <div class="skill-icon">💻</div>
+              <div class="skill-icon" aria-hidden="true">💻</div>
               <h3>Frontend Engineering</h3>
               <p>
                 Building fast, accessible, and responsive web interfaces with
@@ -1555,7 +2144,7 @@
               </div>
             </article>
             <article class="skill-card reveal">
-              <div class="skill-icon">⚙️</div>
+              <div class="skill-icon" aria-hidden="true">⚙️</div>
               <h3>Backend & APIs</h3>
               <p>
                 Designing secure server-side services, database schemas, and
@@ -1569,7 +2158,7 @@
               </div>
             </article>
             <article class="skill-card reveal">
-              <div class="skill-icon">🎨</div>
+              <div class="skill-icon" aria-hidden="true">🎨</div>
               <h3>UI/UX & Product Design</h3>
               <p>
                 Translating user needs into intuitive wireframes, interactive
@@ -1583,7 +2172,7 @@
               </div>
             </article>
             <article class="skill-card reveal">
-              <div class="skill-icon">📱</div>
+              <div class="skill-icon" aria-hidden="true">📱</div>
               <h3>Mobile-First & Cross-Platform</h3>
               <p>
                 Delivering seamless experiences across mobile browsers and
@@ -1597,7 +2186,7 @@
               </div>
             </article>
             <article class="skill-card reveal">
-              <div class="skill-icon">⚡</div>
+              <div class="skill-icon" aria-hidden="true">⚡</div>
               <h3>Performance & DevOps</h3>
               <p>
                 Optimizing Core Web Vitals, automating CI/CD workflows, and
@@ -1611,7 +2200,7 @@
               </div>
             </article>
             <article class="skill-card reveal">
-              <div class="skill-icon">🎯</div>
+              <div class="skill-icon" aria-hidden="true">🎯</div>
               <h3>Technical Strategy</h3>
               <p>
                 Aligning technical architecture with business goals to ensure
@@ -1628,12 +2217,16 @@
         </div>
       </section>
 
-      <section id="github" class="github-projects">
+      <section
+        id="github"
+        class="github-projects"
+        aria-labelledby="github-heading"
+      >
         <div class="container">
           <div class="section-header">
-            <span class="section-tag">Open Source</span>
-            <h2>GitHub Activity</h2>
-            <p class="section-subtitle">
+            <span class="section-tag" data-i18n="githubTag">Open Source</span>
+            <h2 id="github-heading" data-i18n="githubTitle">GitHub Activity</h2>
+            <p class="section-subtitle" data-i18n="githubSubtitle">
               Live repositories and public code contributions
             </p>
           </div>
@@ -1642,23 +2235,29 @@
             id="github-stats"
             class="github-stats"
             style="display: none"
+            aria-label="GitHub profile statistics"
           ></div>
 
-          <div id="repos-container" class="repos-grid">
+          <div id="repos-container" class="repos-grid" aria-live="polite">
             <div class="loading">
-              <div class="spinner"></div>
-              <p>Loading GitHub repositories...</p>
+              <div class="spinner" aria-hidden="true"></div>
+              <p data-i18n="loadingRepos">Loading GitHub repositories...</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="projects" class="projects-section">
+      <section
+        id="projects"
+        class="projects-section"
+        aria-labelledby="projects-heading"
+      >
         <div class="container">
           <div class="section-header">
-            <span class="section-tag">Portfolio</span>
-            <h2>Featured Projects</h2>
-            <p class="section-subtitle">
+            <h2 id="projects-heading" data-i18n="projectsTitle">
+              Featured Projects
+            </h2>
+            <p class="section-subtitle" data-i18n="projectsSubtitle">
               Selected builds highlighting full-stack engineering and interface
               craft
             </p>
@@ -1692,8 +2291,9 @@
                     class="project-link"
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="View source code for Modern E-Commerce Platform on GitHub"
                   >
-                    Source →
+                    <span data-i18n="sourceLink">Source →</span>
                   </a>
                 </div>
               </div>
@@ -1726,8 +2326,9 @@
                     class="project-link"
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="View source code for Enterprise Brand and Design System on GitHub"
                   >
-                    Source →
+                    <span data-i18n="sourceLink">Source →</span>
                   </a>
                 </div>
               </div>
@@ -1760,8 +2361,9 @@
                     class="project-link"
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="View source code for Activity and Habit Companion App on GitHub"
                   >
-                    Source →
+                    <span data-i18n="sourceLink">Source →</span>
                   </a>
                 </div>
               </div>
@@ -1770,12 +2372,13 @@
         </div>
       </section>
 
-      <section id="contact" class="contact">
+      <section id="contact" class="contact" aria-labelledby="contact-heading">
         <div class="container">
           <div class="section-header">
-            <span class="section-tag">Contact</span>
-            <h2>Let's Work Together</h2>
-            <p class="section-subtitle">
+            <h2 id="contact-heading" data-i18n="contactTitle">
+              Let's Work Together
+            </h2>
+            <p class="section-subtitle" data-i18n="contactSubtitle">
               Have a project, role, or idea to discuss? Send a message directly
               below.
             </p>
@@ -1788,27 +2391,31 @@
               onsubmit="handleSubmit(event)"
             >
               <div class="form-group">
-                <label for="name">Your Name</label>
+                <label for="name" data-i18n="labelName">Your Name</label>
                 <input
                   type="text"
                   id="name"
                   name="name"
                   placeholder="Jane Doe"
+                  autocomplete="name"
                   required
                 />
               </div>
               <div class="form-group">
-                <label for="email">Your Email</label>
+                <label for="email" data-i18n="labelEmail">Your Email</label>
                 <input
                   type="email"
                   id="email"
                   name="email"
                   placeholder="jane@example.com"
+                  autocomplete="email"
                   required
                 />
               </div>
               <div class="form-group">
-                <label for="message">Project Details or Message</label>
+                <label for="message" data-i18n="labelMessage"
+                  >Project Details or Message</label
+                >
                 <textarea
                   id="message"
                   name="message"
@@ -1816,7 +2423,12 @@
                   required
                 ></textarea>
               </div>
-              <button type="submit" id="submit-btn" class="submit-btn">
+              <button
+                type="submit"
+                id="submit-btn"
+                class="submit-btn"
+                data-i18n="btnSend"
+              >
                 Send Message
               </button>
               <div
@@ -1827,14 +2439,14 @@
               ></div>
             </form>
 
-            <div class="social-links">
+            <div class="social-links" aria-label="Social and contact links">
               <a
                 href="mailto:chirungachiro@example.com"
                 class="social-link"
                 aria-label="Email Chirunga Chiro"
                 title="Email"
               >
-                <svg viewBox="0 0 24 24">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"
                   />
@@ -1848,7 +2460,7 @@
                 aria-label="GitHub Profile"
                 title="GitHub"
               >
-                <svg viewBox="0 0 24 24">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
                   />
@@ -1862,7 +2474,7 @@
                 aria-label="LinkedIn Profile"
                 title="LinkedIn"
               >
-                <svg viewBox="0 0 24 24">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
                   />
@@ -1876,7 +2488,7 @@
                 aria-label="X Profile"
                 title="X"
               >
-                <svg viewBox="0 0 24 24">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
                   />
@@ -1890,8 +2502,8 @@
 
     <footer>
       <p>
-        &copy; <span id="current-year"></span> Chirunga Chiro. All rights
-        reserved.
+        &copy; <span id="current-year"></span> Chirunga Chiro.
+        <span data-i18n="footerRights">All rights reserved.</span>
       </p>
     </footer>
 
@@ -1899,27 +2511,467 @@
       const GITHUB_USERNAME = "Chirunga-Chiro";
       const FORMSPREE_FORM_ID = "xbdzyjaa";
 
+      const translations = {
+        en: {
+          skipLink: "Skip to main content",
+          navHome: "Home",
+          navAbout: "About",
+          navJourney: "Journey",
+          navSkills: "Skills",
+          navGithub: "GitHub",
+          navProjects: "Projects",
+          navContact: "Contact",
+          a11yTitle: "Accessibility",
+          a11yReset: "Reset",
+          a11yFontSize: "Text Size",
+          a11yContrast: "High Contrast",
+          a11yLinks: "Underline Links",
+          a11ySpacing: "Reading Spacing",
+          a11yMotion: "Reduce Motion",
+          a11yOn: "On",
+          a11yOff: "Off",
+          langTitle: "Select Language",
+          heroGreeting: "Hi, I'm",
+          heroSubtitle:
+            "Full Stack Software Engineer & UI/UX Designer crafting scalable web applications, intuitive interfaces and dependable digital products.",
+          ctaContact: "Get in Touch",
+          ctaWork: "Explore My Work",
+          statExp: "Years Experience",
+          statProj: "Projects Shipped",
+          statClients: "Satisfied Clients",
+          aboutTitle: "About Me",
+          aboutSubtitle:
+            "Engineering clean architecture paired with thoughtful human centered design",
+          avatarRole: "Software Engineer & Designer",
+          aboutHeading: "Building Digital Excellence, One Solution at a Time",
+          aboutTagline:
+            "Full-Stack Developer • UI/UX Designer • Systems Thinker",
+          aboutP1:
+            "I am Chirunga Chiro, a software engineer and product focused designer with over 5 years of experience turning complex ideas into fast, reliable, and visually compelling applications.",
+          aboutP2:
+            "My work bridges the gap between engineering rigor and clean interface design ensuring every product is not only maintainable under the hood, but effortless for people to use.",
+          aboutP3:
+            "Beyond client and enterprise projects, I actively explore emerging web technologies, contribute to open-source tools, and refine performance best practices.",
+          hlDetail: "Precision & Detail",
+          hlPerf: "Performance First",
+          hlCreative: "Creative Problem Solving",
+          hlCollab: "Collaborative Delivery",
+          journeyTitle: "Professional Journey",
+          journeySubtitle:
+            "Key milestones across software engineering and product design",
+          skillsTitle: "Core Skills & Expertise",
+          skillsSubtitle:
+            "Technologies, frameworks, and methodologies I work with daily",
+          githubTag: "Open Source",
+          githubTitle: "GitHub Activity",
+          githubSubtitle: "Live repositories and public code contributions",
+          loadingRepos: "Loading GitHub repositories...",
+          projectsTitle: "Featured Projects",
+          projectsSubtitle:
+            "Selected builds highlighting full-stack engineering and interface craft",
+          sourceLink: "Source →",
+          contactTitle: "Let's Work Together",
+          contactSubtitle:
+            "Have a project, role, or idea to discuss? Send a message directly below.",
+          labelName: "Your Name",
+          labelEmail: "Your Email",
+          labelMessage: "Project Details or Message",
+          btnSend: "Send Message",
+          btnSending: "Sending...",
+          statusSending: "Sending your message to Chirunga Chiro...",
+          statusSuccess:
+            "Message sent successfully! Thank you for reaching out—I will get back to you shortly.",
+          statusError: "Could not send your message. Please try again.",
+          statusNetwork:
+            "Network error while sending message. Please check your connection and try again.",
+          footerRights: "All rights reserved.",
+        },
+        sw: {
+          skipLink: "Ruka hadi maudhui makuu",
+          navHome: "Nyumbani",
+          navAbout: "Kuhusu",
+          navJourney: "Safari",
+          navSkills: "Ujuzi",
+          navGithub: "GitHub",
+          navProjects: "Miradi",
+          navContact: "Mawasiliano",
+          a11yTitle: "Ufikivu",
+          a11yReset: "Weka Upya",
+          a11yFontSize: "Ukubwa wa Herufi",
+          a11yContrast: "Tofauti Kali",
+          a11yLinks: "Pigia MSTARI Viungo",
+          a11ySpacing: "Nafasi ya Kusoma",
+          a11yMotion: "Punguza Mwendo",
+          a11yOn: "Imewashwa",
+          a11yOff: "Imezimwa",
+          langTitle: "Chagua Lugha",
+          heroBadge: "Ninapatikana kwa fursa mpya",
+          heroGreeting: "Habari, mimi ni",
+          heroSubtitle:
+            "Mhandisi wa Programu Full-Stack & Mbuni wa UI/UX anayetengeneza mifumo imara ya wavuti, violesura rahisi, na bidhaa bora za kidijitali.",
+          ctaContact: "Wasiliana Nami",
+          ctaWork: "Tazama Kazi Zangu",
+          statExp: "Miaka ya Uzoefu",
+          statProj: "Miradi Iliyokamilika",
+          statClients: "Wateja Walioridhika",
+          aboutTag: "Utangulizi",
+          aboutTitle: "Kunihusu",
+          aboutSubtitle:
+            "Kuunganisha usanifu thabiti wa kiufundi na muundo unaomjali mtumiaji",
+          avatarRole: "Mhandisi wa Programu & Mbuni",
+          aboutHeading:
+            "Kujenga Ubora wa Kidijitali, Mradi Mmoja Baada ya Mwingine",
+          aboutTagline:
+            "Msanidi Full-Stack • Mbuni UI/UX • Mfikiriaji wa Mifumo",
+          aboutP1:
+            "Mimi ni Chirunga Chiro, mhandisi wa programu na mbuni mwenye uzoefu wa zaidi ya miaka 5 nikigeuza mawazo changamano kuwa programu za haraka, za kuaminika, na zenye mvuto.",
+          aboutP2:
+            "Kazi yangu inaunganisha umahiri wa uhandisi na muundo safi wa kiolesura ikihakikisha kila mfumo ni rahisi kudumisha na kutumia.",
+          aboutP3:
+            "Zaidi ya miradi ya wateja na mashirika, ninafuatilia teknolojia mpya, kuchangia miradi ya chanzo huria, na kuboresha kasi ya mifumo.",
+          hlDetail: "Umaki na Undani",
+          hlPerf: "Kasi Kipaumbele",
+          hlCreative: "Utatuzi Bunifu",
+          hlCollab: "Ushirikiano Bora",
+          journeyTag: "Uzoefu",
+          journeyTitle: "Safari ya Kitaaluma",
+          journeySubtitle:
+            "Hatua muhimu katika uhandisi wa programu na muundo wa bidhaa",
+          skillsTag: "Uwezo",
+          skillsTitle: "Ujuzi Mkuu na Utaalamu",
+          skillsSubtitle: "Teknolojia, mifumo, na mbinu ninazotumia kila siku",
+          githubTag: "Chanzo Huria",
+          githubTitle: "Shughuli za GitHub",
+          githubSubtitle: "Hazina za msimbo na michango ya wazi",
+          loadingRepos: "Inapakia hazina za GitHub...",
+          projectsTag: "Kazi Teule",
+          projectsTitle: "Miradi Maarufu",
+          projectsSubtitle:
+            "Miradi iliyochaguliwa inayoonyesha uhandisi kamili na ubunifu",
+          sourceLink: "Msimbo →",
+          contactTag: "Mawasiliano",
+          contactTitle: "Tushirikiane",
+          contactSubtitle:
+            "Una mradi, nafasi ya kazi, au wazo? Tuma ujumbe moja kwa moja hapa chini.",
+          labelName: "Jina Lako",
+          labelEmail: "Barua Pepe Yako",
+          labelMessage: "Maelezo ya Mradi au Ujumbe",
+          btnSend: "Tuma Ujumbe",
+          btnSending: "Inatuma...",
+          statusSending: "Ujumbe wako unatumwa kwa Chirunga Chiro...",
+          statusSuccess:
+            "Ujumbe umetumwa kikamilifu! Asante kwa kuwasiliana—nitakujibu hivi karibuni.",
+          statusError: "Imeshindwa kutuma ujumbe. Tafadhali jaribu tena.",
+          statusNetwork:
+            "Hitilafu ya mtandao wakati wa kutuma. Tafadhali angalia intaneti yako.",
+          footerRights: "Haki zote zimehifadhiwa.",
+        },
+        fr: {
+          skipLink: "Aller au contenu principal",
+          navHome: "Accueil",
+          navAbout: "À propos",
+          navJourney: "Parcours",
+          navSkills: "Compétences",
+          navGithub: "GitHub",
+          navProjects: "Projets",
+          navContact: "Contact",
+          a11yTitle: "Accessibilité",
+          a11yReset: "Réinitialiser",
+          a11yFontSize: "Taille du texte",
+          a11yContrast: "Contraste élevé",
+          a11yLinks: "Souligner les liens",
+          a11ySpacing: "Espacement lecture",
+          a11yMotion: "Réduire animations",
+          a11yOn: "Actif",
+          a11yOff: "Inactif",
+          langTitle: "Choisir la langue",
+          heroBadge: "Disponible pour de nouvelles opportunités",
+          heroGreeting: "Bonjour, je suis",
+          heroSubtitle:
+            "Ingénieur logiciel Full-Stack & Designer UI/UX concevant des applications web évolutives, des interfaces intuitives et des produits numériques fiables.",
+          ctaContact: "Me contacter",
+          ctaWork: "Découvrir mes projets",
+          statExp: "Années d'expérience",
+          statProj: "Projets livrés",
+          statClients: "Clients satisfaits",
+          aboutTag: "Présentation",
+          aboutTitle: "À propos de moi",
+          aboutSubtitle:
+            "Allier architecture logicielle rigoureuse et design centré sur l’humain",
+          avatarRole: "Ingénieur Logiciel & Designer",
+          aboutHeading: "Créer l'excellence numérique, un projet à la fois",
+          aboutTagline:
+            "Développeur Full-Stack • Designer UI/UX • Esprit Système",
+          aboutP1:
+            "Je suis Chirunga Chiro, ingénieur logiciel et designer produit avec plus de 5 ans d'expérience pour transformer des idées complexes en applications rapides et fiables.",
+          aboutP2:
+            "Mon travail relie la rigueur technique à un design soigné afin que chaque solution soit maintenable et agréable à utiliser.",
+          aboutP3:
+            "Au-delà des projets clients et entreprises, j'explore les nouvelles technologies web, contribue à l'open source et optimise les performances.",
+          hlDetail: "Précision & Détail",
+          hlPerf: "Performance Avant Tout",
+          hlCreative: "Résolution Créative",
+          hlCollab: "Livraison Collaborative",
+          journeyTag: "Expérience",
+          journeyTitle: "Parcours Professionnel",
+          journeySubtitle:
+            "Étapes clés en ingénierie logicielle et design produit",
+          skillsTag: "Savoir-faire",
+          skillsTitle: "Compétences Clés",
+          skillsSubtitle:
+            "Technologies, frameworks et méthodes utilisés au quotidien",
+          githubTag: "Open Source",
+          githubTitle: "Activité GitHub",
+          githubSubtitle: "Dépôts publics et contributions récentes",
+          loadingRepos: "Chargement des dépôts GitHub...",
+          projectsTag: "Portfolio",
+          projectsTitle: "Projets Phares",
+          projectsSubtitle:
+            "Sélection de réalisations alliant ingénierie full-stack et design",
+          sourceLink: "Code →",
+          contactTag: "Contact",
+          contactTitle: "Collaborons ensemble",
+          contactSubtitle:
+            "Un projet, un poste ou une idée ? Envoyez un message ci-dessous.",
+          labelName: "Votre nom",
+          labelEmail: "Votre adresse e-mail",
+          labelMessage: "Détails du projet ou message",
+          btnSend: "Envoyer le message",
+          btnSending: "Envoi en cours...",
+          statusSending: "Envoi de votre message à Chirunga Chiro...",
+          statusSuccess:
+            "Message envoyé avec succès ! Merci pour votre message, je vous répondrai rapidement.",
+          statusError: "Impossible d'envoyer le message. Veuillez réessayer.",
+          statusNetwork:
+            "Erreur réseau lors de l’envoi. Vérifiez votre connexion et réessayez.",
+          footerRights: "Tous droits réservés.",
+        },
+      };
+
+      let currentLang = "en";
+      let fontScale = 1;
+      let highContrast = false;
+      let underlineLinks = false;
+      let readableSpacing = false;
+      let reduceMotion = false;
+
+      function togglePanel(panelName) {
+        const a11yPanel = document.getElementById("a11y-panel");
+        const langPanel = document.getElementById("lang-panel");
+        const a11yBtn = document.getElementById("a11y-toggle");
+        const langBtn = document.getElementById("lang-toggle");
+
+        if (panelName === "a11y") {
+          const willOpen = !a11yPanel.classList.contains("open");
+          a11yPanel.classList.toggle("open", willOpen);
+          a11yBtn.setAttribute("aria-expanded", String(willOpen));
+          langPanel.classList.remove("open");
+          langBtn.setAttribute("aria-expanded", "false");
+        } else {
+          const willOpen = !langPanel.classList.contains("open");
+          langPanel.classList.toggle("open", willOpen);
+          langBtn.setAttribute("aria-expanded", String(willOpen));
+          a11yPanel.classList.remove("open");
+          a11yBtn.setAttribute("aria-expanded", "false");
+        }
+      }
+
+      function closeAllPanels() {
+        document.getElementById("a11y-panel").classList.remove("open");
+        document.getElementById("lang-panel").classList.remove("open");
+        document
+          .getElementById("a11y-toggle")
+          .setAttribute("aria-expanded", "false");
+        document
+          .getElementById("lang-toggle")
+          .setAttribute("aria-expanded", "false");
+      }
+
+      function updateToggleChip(id, isActive) {
+        const btn = document.getElementById(id);
+        const dict = translations[currentLang] || translations.en;
+        btn.setAttribute("aria-pressed", String(isActive));
+        btn.textContent = isActive ? dict.a11yOn : dict.a11yOff;
+      }
+
+      function applyAccessibilityState() {
+        document.documentElement.style.setProperty(
+          "--font-scale",
+          String(fontScale),
+        );
+        document.getElementById("font-scale-readout").textContent =
+          `${Math.round(fontScale * 100)}%`;
+
+        if (highContrast) {
+          document.documentElement.setAttribute("data-contrast", "high");
+        } else {
+          document.documentElement.removeAttribute("data-contrast");
+        }
+
+        if (underlineLinks) {
+          document.documentElement.setAttribute("data-underline-links", "true");
+        } else {
+          document.documentElement.removeAttribute("data-underline-links");
+        }
+
+        if (readableSpacing) {
+          document.documentElement.setAttribute(
+            "data-readable-spacing",
+            "true",
+          );
+        } else {
+          document.documentElement.removeAttribute("data-readable-spacing");
+        }
+
+        document.documentElement.classList.toggle(
+          "reduced-motion",
+          reduceMotion,
+        );
+
+        updateToggleChip("contrast-toggle", highContrast);
+        updateToggleChip("underline-toggle", underlineLinks);
+        updateToggleChip("spacing-toggle", readableSpacing);
+        updateToggleChip("motion-toggle", reduceMotion);
+
+        localStorage.setItem(
+          "a11y_settings",
+          JSON.stringify({
+            fontScale,
+            highContrast,
+            underlineLinks,
+            readableSpacing,
+            reduceMotion,
+          }),
+        );
+      }
+
+      function adjustFontScale(delta) {
+        const next = Math.min(
+          1.3,
+          Math.max(0.9, Number((fontScale + delta).toFixed(2))),
+        );
+        fontScale = next;
+        applyAccessibilityState();
+      }
+
+      function toggleContrast() {
+        highContrast = !highContrast;
+        applyAccessibilityState();
+      }
+
+      function toggleUnderlineLinks() {
+        underlineLinks = !underlineLinks;
+        applyAccessibilityState();
+      }
+
+      function toggleReadableSpacing() {
+        readableSpacing = !readableSpacing;
+        applyAccessibilityState();
+      }
+
+      function toggleReduceMotion() {
+        reduceMotion = !reduceMotion;
+        applyAccessibilityState();
+        if (reduceMotion) {
+          document
+            .querySelectorAll(".reveal")
+            .forEach((el) => el.classList.add("active"));
+        }
+      }
+
+      function resetAccessibility() {
+        fontScale = 1;
+        highContrast = false;
+        underlineLinks = false;
+        readableSpacing = false;
+        reduceMotion = false;
+        applyAccessibilityState();
+      }
+
+      function setLanguage(lang) {
+        currentLang = translations[lang] ? lang : "en";
+        document.documentElement.setAttribute("lang", currentLang);
+        document.getElementById("current-lang-label").textContent =
+          currentLang.toUpperCase();
+        localStorage.setItem("preferred_lang", currentLang);
+
+        const dict = translations[currentLang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll(".lang-option").forEach((option) => {
+          const isSelected =
+            option.getAttribute("data-lang-choice") === currentLang;
+          option.setAttribute("aria-checked", String(isSelected));
+        });
+
+        updateToggleChip("contrast-toggle", highContrast);
+        updateToggleChip("underline-toggle", underlineLinks);
+        updateToggleChip("spacing-toggle", readableSpacing);
+        updateToggleChip("motion-toggle", reduceMotion);
+        closeAllPanels();
+      }
+
+      function applyThemeUI(isDark) {
+        const themeToggle = document.getElementById("theme-toggle");
+        const themeIcon = document.getElementById("theme-icon-svg");
+        if (isDark) {
+          themeIcon.innerHTML =
+            '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2"/><path d="M12 19.5v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2.5 12h2"/><path d="M19.5 12h2"/><path d="M4.93 19.07l1.41-1.41"/><path d="M17.66 6.34l1.41-1.41"/>';
+        } else {
+          themeIcon.innerHTML =
+            '<path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646z"/>';
+        }
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light theme" : "Switch to dark theme",
+        );
+      }
+
       function toggleTheme() {
         const html = document.documentElement;
-        const themeToggle = document.getElementById("theme-toggle");
-        const currentTheme = html.getAttribute("data-theme");
+        const isDark = html.getAttribute("data-theme") === "dark";
 
-        if (currentTheme === "dark") {
+        if (isDark) {
           html.removeAttribute("data-theme");
-          themeToggle.textContent = "🌙";
           localStorage.setItem("theme", "light");
+          applyThemeUI(false);
         } else {
           html.setAttribute("data-theme", "dark");
-          themeToggle.textContent = "☀️";
           localStorage.setItem("theme", "dark");
+          applyThemeUI(true);
         }
+      }
+
+      function setMenuState(open) {
+        const navMenu = document.getElementById("nav-menu");
+        const menuToggle = document.getElementById("menu-toggle");
+        navMenu.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
       }
 
       function toggleMenu() {
         const navMenu = document.getElementById("nav-menu");
-        const menuToggle = document.getElementById("menu-toggle");
-        const isOpen = navMenu.classList.toggle("open");
-        menuToggle.textContent = isOpen ? "✕" : "☰";
+        const willOpen = !navMenu.classList.contains("open");
+        setMenuState(willOpen);
+        closeAllPanels();
+        if (willOpen) {
+          document.getElementById("nav-menu").classList.add("open");
+        }
+      }
+
+      function updateHeaderGlass() {
+        const header = document.getElementById("site-header");
+        const hero = document.getElementById("home");
+        const triggerPoint = hero ? Math.max(80, hero.offsetHeight - 120) : 80;
+        const useGlass = window.scrollY > triggerPoint;
+        header.classList.toggle("glass", useGlass);
+        header.classList.toggle("transparent", !useGlass);
       }
 
       window.addEventListener("DOMContentLoaded", () => {
@@ -1927,23 +2979,64 @@
           new Date().getFullYear();
 
         const savedTheme = localStorage.getItem("theme");
-        const themeToggle = document.getElementById("theme-toggle");
-
-        if (savedTheme === "dark") {
+        const isDark = savedTheme === "dark";
+        if (isDark) {
           document.documentElement.setAttribute("data-theme", "dark");
-          themeToggle.textContent = "☀️";
         }
+        applyThemeUI(isDark);
+
+        try {
+          const savedA11y = JSON.parse(
+            localStorage.getItem("a11y_settings") || "{}",
+          );
+          if (typeof savedA11y.fontScale === "number")
+            fontScale = savedA11y.fontScale;
+          if (typeof savedA11y.highContrast === "boolean")
+            highContrast = savedA11y.highContrast;
+          if (typeof savedA11y.underlineLinks === "boolean")
+            underlineLinks = savedA11y.underlineLinks;
+          if (typeof savedA11y.readableSpacing === "boolean")
+            readableSpacing = savedA11y.readableSpacing;
+          if (typeof savedA11y.reduceMotion === "boolean")
+            reduceMotion = savedA11y.reduceMotion;
+        } catch (e) {}
+        applyAccessibilityState();
+
+        const savedLang = localStorage.getItem("preferred_lang") || "en";
+        setLanguage(savedLang);
 
         generateParticles();
+        updateHeaderGlass();
         fetchGitHubData();
         reveal();
       });
 
+      document.addEventListener("click", (event) => {
+        const actions = document.querySelector(".nav-actions");
+        if (actions && !actions.contains(event.target)) {
+          closeAllPanels();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setMenuState(false);
+          closeAllPanels();
+        }
+      });
+
       function generateParticles() {
+        if (
+          reduceMotion ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          return;
+        }
         const hero = document.querySelector(".hero");
         for (let i = 0; i < 24; i++) {
           const particle = document.createElement("div");
           particle.className = "particle";
+          particle.setAttribute("aria-hidden", "true");
           particle.style.left = Math.random() * 100 + "%";
           particle.style.top = 60 + Math.random() * 40 + "%";
           particle.style.animationDelay = Math.random() * 18 + "s";
@@ -1956,25 +3049,23 @@
       const navLinks = document.querySelectorAll(".nav-link");
 
       window.addEventListener("scroll", () => {
-        const navbar = document.getElementById("navbar");
-        if (window.scrollY > 80) {
-          navbar.classList.add("scrolled");
-        } else {
-          navbar.classList.remove("scrolled");
-        }
+        updateHeaderGlass();
 
-        let currentSection = "";
+        let currentSection = "home";
         sections.forEach((section) => {
-          const sectionTop = section.offsetTop - 140;
+          const sectionTop = section.offsetTop - 150;
           if (window.scrollY >= sectionTop) {
             currentSection = section.getAttribute("id");
           }
         });
 
         navLinks.forEach((link) => {
-          link.classList.remove("active");
-          if (link.getAttribute("href") === `#${currentSection}`) {
-            link.classList.add("active");
+          const isCurrent = link.getAttribute("href") === `#${currentSection}`;
+          link.classList.toggle("active", isCurrent);
+          if (isCurrent) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
           }
         });
 
@@ -1982,6 +3073,15 @@
       });
 
       function reveal() {
+        if (
+          reduceMotion ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document
+            .querySelectorAll(".reveal")
+            .forEach((el) => el.classList.add("active"));
+          return;
+        }
         const reveals = document.querySelectorAll(".reveal");
         reveals.forEach((element) => {
           const windowHeight = window.innerHeight;
@@ -1999,14 +3099,19 @@
             e.preventDefault();
             const target = document.querySelector(href);
             if (target) {
-              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              const prefersReduced =
+                reduceMotion ||
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              target.scrollIntoView({
+                behavior: prefersReduced ? "auto" : "smooth",
+                block: "start",
+              });
+              if (href === "#main-content") {
+                target.focus({ preventScroll: true });
+              }
             }
-            const navMenu = document.getElementById("nav-menu");
-            const menuToggle = document.getElementById("menu-toggle");
-            if (navMenu.classList.contains("open")) {
-              navMenu.classList.remove("open");
-              menuToggle.textContent = "☰";
-            }
+            setMenuState(false);
+            closeAllPanels();
           }
         });
       });
@@ -2015,13 +3120,14 @@
         const statusEl = document.getElementById("form-status");
         statusEl.className = `form-status visible ${type}`;
         const icon = type === "success" ? "✓" : type === "error" ? "✕" : "⏳";
-        statusEl.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+        statusEl.innerHTML = `<span aria-hidden="true">${icon}</span><span>${escapeHtml(message)}</span>`;
       }
 
       async function handleSubmit(event) {
         event.preventDefault();
         const form = event.target;
         const submitBtn = document.getElementById("submit-btn");
+        const dict = translations[currentLang] || translations.en;
 
         const formId = FORMSPREE_FORM_ID.replace(
           /^https?:\/\/formspree\.io\/f\//i,
@@ -2033,8 +3139,8 @@
         }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = "Sending...";
-        setFormStatus("sending", "Sending your message to Chirunga Chiro...");
+        submitBtn.textContent = dict.btnSending;
+        setFormStatus("sending", dict.statusSending);
 
         const formData = new FormData(form);
 
@@ -2049,26 +3155,20 @@
 
           if (response.ok) {
             form.reset();
-            setFormStatus(
-              "success",
-              "Message sent successfully! Thank you for reaching out—I will get back to you shortly.",
-            );
+            setFormStatus("success", dict.statusSuccess);
           } else {
             const data = await response.json().catch(() => ({}));
             const errorText =
               data.errors && data.errors.length
                 ? data.errors.map((err) => err.message).join(", ")
-                : "Could not send your message. Please try again.";
+                : dict.statusError;
             setFormStatus("error", errorText);
           }
         } catch (error) {
-          setFormStatus(
-            "error",
-            "Network error while sending message. Please check your connection and try again.",
-          );
+          setFormStatus("error", dict.statusNetwork);
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = "Send Message";
+          submitBtn.textContent = dict.btnSend;
         }
       }
 
@@ -2091,6 +3191,15 @@
         Shell: "#89e051",
       };
 
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
       async function fetchGitHubData() {
         const reposContainer = document.getElementById("repos-container");
         const statsContainer = document.getElementById("github-stats");
@@ -2112,19 +3221,19 @@
 
           statsContainer.innerHTML = `
                     <div class="stat-card">
-                        <span class="stat-number">${userData.public_repos}</span>
+                        <span class="stat-number">${escapeHtml(userData.public_repos)}</span>
                         <span class="stat-label">Repositories</span>
                     </div>
                     <div class="stat-card">
-                        <span class="stat-number">${userData.followers}</span>
+                        <span class="stat-number">${escapeHtml(userData.followers)}</span>
                         <span class="stat-label">Followers</span>
                     </div>
                     <div class="stat-card">
-                        <span class="stat-number">${userData.following}</span>
+                        <span class="stat-number">${escapeHtml(userData.following)}</span>
                         <span class="stat-label">Following</span>
                     </div>
                     <div class="stat-card">
-                        <span class="stat-number">${userData.public_gists}</span>
+                        <span class="stat-number">${escapeHtml(userData.public_gists)}</span>
                         <span class="stat-label">Public Gists</span>
                     </div>
                 `;
@@ -2137,35 +3246,44 @@
           }
 
           reposContainer.innerHTML = repos
-            .map(
-              (repo) => `
-                    <article class="repo-card" onclick="window.open('${repo.html_url}', '_blank', 'noopener,noreferrer')">
-                        <div>
-                            <div class="repo-header">
-                                <svg class="repo-icon" viewBox="0 0 16 16" aria-hidden="true">
-                                    <path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path>
-                                </svg>
-                                <h3>${repo.name}</h3>
+            .map((repo) => {
+              const safeName = escapeHtml(repo.name);
+              const safeDesc = escapeHtml(
+                repo.description ||
+                  "Explore the source code and documentation on GitHub.",
+              );
+              const safeUrl = escapeHtml(repo.html_url);
+              const safeLang = repo.language ? escapeHtml(repo.language) : "";
+              const dotColor = languageColors[repo.language] || "#8b5cf6";
+
+              return `
+                        <article class="repo-card">
+                            <div>
+                                <div class="repo-header">
+                                    <svg class="repo-icon" viewBox="0 0 16 16" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path>
+                                    </svg>
+                                    <h3><a href="${safeUrl}" class="repo-link" target="_blank" rel="noopener noreferrer">${safeName}</a></h3>
+                                </div>
+                                <p>${safeDesc}</p>
                             </div>
-                            <p>${repo.description || "Explore the source code and documentation on GitHub."}</p>
-                        </div>
-                        <div class="repo-footer">
-                            ${
-                              repo.language
-                                ? `
-                                <span class="repo-stat">
-                                    <span class="language-dot" style="background: ${languageColors[repo.language] || "#8b5cf6"}"></span>
-                                    ${repo.language}
-                                </span>
-                            `
-                                : ""
-                            }
-                            <span class="repo-stat">⭐ ${repo.stargazers_count}</span>
-                            <span class="repo-stat">🔀 ${repo.forks_count}</span>
-                        </div>
-                    </article>
-                `,
-            )
+                            <div class="repo-footer">
+                                ${
+                                  safeLang
+                                    ? `
+                                    <span class="repo-stat">
+                                        <span class="language-dot" style="background: ${dotColor}" aria-hidden="true"></span>
+                                        ${safeLang}
+                                    </span>
+                                `
+                                    : ""
+                                }
+                                <span class="repo-stat" aria-label="${escapeHtml(repo.stargazers_count)} stars">⭐ ${escapeHtml(repo.stargazers_count)}</span>
+                                <span class="repo-stat" aria-label="${escapeHtml(repo.forks_count)} forks">🔀 ${escapeHtml(repo.forks_count)}</span>
+                            </div>
+                        </article>
+                    `;
+            })
             .join("");
         } catch (error) {
           reposContainer.innerHTML = `<div class="loading"><p>Unable to load GitHub repositories right now. Visit <a href="https://github.com/${GITHUB_USERNAME}" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 600;">github.com/${GITHUB_USERNAME}</a> directly.</p></div>`;
@@ -2173,5 +3291,6 @@
         }
       }
     </script>
+    <script src="site-search.js" defer></script>
   </body>
 </html>
